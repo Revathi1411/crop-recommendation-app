@@ -41,7 +41,7 @@ K = st.sidebar.slider("Potassium (K)", 0, 200, 43)
 ph = st.sidebar.slider("Soil pH", 0.0, 14.0, 6.5, step=0.1)
 rainfall = st.sidebar.number_input("Rainfall (mm)", min_value=0.0, max_value=500.0, value=100.0)
 
-city = st.sidebar.text_input("🌍 Enter City", "Bengaluru")
+city = st.sidebar.text_input(" Enter City", "Bengaluru")
 
 # -------------------------------
 # Fetch Weather
@@ -54,7 +54,7 @@ if response.status_code == 200:
     data_weather = response.json()
     temperature = data_weather["main"]["temp"]
     humidity = data_weather["main"]["humidity"]
-    st.sidebar.success(f"🌡 {temperature}°C | 💧 {humidity}%")
+    st.sidebar.success(f"🌡 {temperature}°C |  {humidity}%")
 else:
     st.sidebar.error("⚠ Could not fetch weather. Using defaults.")
     temperature, humidity = 25.0, 60
@@ -62,7 +62,7 @@ else:
 # -------------------------------
 # Prediction
 # -------------------------------
-if st.button("🔍 Predict Best Crop"):
+if st.button(" Predict Best Crop"):
     input_df = pd.DataFrame([{
         "N": N, "P": P, "K": K, "temperature": temperature,
         "humidity": humidity, "ph": ph, "rainfall": rainfall
@@ -109,4 +109,5 @@ if st.button("🔍 Predict Best Crop"):
     # Show history
     st.subheader(" Prediction History")
     st.dataframe(history_df.tail(5))  # Show last 5 entries
+
 
