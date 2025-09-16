@@ -8,9 +8,9 @@ import datetime
 # -------------------------------
 # App Title & Description
 # -------------------------------
-st.set_page_config(page_title="AI Crop Recommendation", page_icon="🌾", layout="wide")
-st.title("🌾 AI Crop Recommendation System")
-st.markdown("### 🤖 Get the best crop suggestions based on soil & weather conditions")
+st.set_page_config(page_title="AI Crop Recommendation", page_icon="", layout="wide")
+st.title("AI Crop Recommendation System")
+st.markdown("### Get the best crop suggestions based on soil & weather conditions")
 
 # -------------------------------
 # Load trained model
@@ -33,7 +33,7 @@ crop_prices = {
 # -------------------------------
 # Sidebar Inputs
 # -------------------------------
-st.sidebar.header("🧪 Enter Soil & Rainfall Data")
+st.sidebar.header(" Enter Soil & Rainfall Data")
 
 N = st.sidebar.slider("Nitrogen (N)", 0, 200, 90)
 P = st.sidebar.slider("Phosphorus (P)", 0, 200, 42)
@@ -71,17 +71,17 @@ if st.button("🔍 Predict Best Crop"):
     prediction = model.predict(input_df)[0]
 
     # Results UI
-    st.subheader("📊 Prediction Result")
-    st.success(f"✅ Recommended Crop: **{prediction.capitalize()}**")
+    st.subheader(" Prediction Result")
+    st.success(f" Recommended Crop: **{prediction.capitalize()}**")
 
     yield_est = crop_yields.get(prediction, 10)
     profit = crop_prices.get(prediction, 2000) * yield_est
 
     col1, col2 = st.columns(2)
     with col1:
-        st.info(f"🌱 **Estimated Yield:** {yield_est} quintals/acre")
+        st.info(f" **Estimated Yield:** {yield_est} quintals/acre")
     with col2:
-        st.success(f"💰 **Estimated Income:** {profit:,} INR/acre")
+        st.success(f" **Estimated Income:** {profit:,} INR/acre")
 
     # -------------------------------
     # Save History
@@ -107,5 +107,6 @@ if st.button("🔍 Predict Best Crop"):
     history_df.to_csv("prediction_history.csv", index=False)
 
     # Show history
-    st.subheader("📜 Prediction History")
+    st.subheader(" Prediction History")
     st.dataframe(history_df.tail(5))  # Show last 5 entries
+
